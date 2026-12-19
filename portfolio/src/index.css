@@ -5,6 +5,9 @@
 
 /* =========================
    THEME TOKENS
+   Palette taken from ui.debbie "Tree Portfolio" reel:
+   Warm paper off-white background, ink-black text/borders,
+   multicolor fruit accents (red / yellow / blue / green / purple / pink)
 ========================= */
 
 @theme inline {
@@ -26,47 +29,39 @@
   --color-ring: var(--ring);
 }
 
-/* =========================
-   DARK CYBER THEME
-========================= */
-
 :root {
-  --radius: 0.5rem;
+  --radius: 1rem;
 
-  --background: #000000;
-  --foreground: #ffffff;
+  --background: #faf5ec;
+  --foreground: #141414;
 
-  --card: #3e4651;
-  --card-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #141414;
 
-  --primary: #4a6fb3;
-  --primary-foreground: #ffffff;
+  --primary: #141414;
+  --primary-foreground: #faf5ec;
 
-  --muted: #1f2c47;
-  --muted-foreground: #c7d1e0;
+  --muted: #efe6d8;
+  --muted-foreground: #5c554b;
 
-  --border: #4a6fb3;
-  --input: #2a3446;
-  --ring: #5d87d6;
+  --border: #141414;
+  --input: #ffffff;
+  --ring: #141414;
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #3e4651;
-  --card-foreground: #ffffff;
-  --primary: #4a6fb3;
-  --primary-foreground: #ffffff;
-  --muted: #1f2c47;
-  --muted-foreground: #c7d1e0;
-  --border: #4a6fb3;
-  --input: #2a3446;
-  --ring: #5d87d6;
+  --background: #faf5ec;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #faf5ec;
+  --muted: #efe6d8;
+  --muted-foreground: #5c554b;
+  --border: #141414;
+  --input: #ffffff;
+  --ring: #141414;
 }
-
-/* =========================
-   GLOBAL BASE STYLES
-========================= */
 
 @layer base {
   * {
@@ -74,58 +69,41 @@
   }
 
   body {
-    background-color: #000000;
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
-
-    /* White Dot Grid */
-    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-color: #faf5ec;
+    color: #141414;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image: radial-gradient(rgba(20, 20, 20, 0.07) 1px, transparent 1px);
     background-size: 28px 28px;
   }
 
   h1, h2, h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #bfd2f6;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #141414;
   }
 }
-
-/* =========================
-   CTF NAME STYLE
-========================= */
-
-.ctf-name {
-  position: relative;
-  font-family: 'Bungee', sans-serif;
-  font-size: 52px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-
-  color: #AFC8FF;
-  transform: skewX(-12deg);
-
-  text-shadow:
-    4px 4px 0px #4A6FB3,
-    8px 8px 0px rgba(0, 0, 0, 0.4);
-}
-
-/* =========================
-   CTA HOVER EFFECT
-========================= */
 
 .cta-hover {
   transition: all 0.25s ease;
 }
 
 .cta-hover:hover {
-  transform: translateY(-6px) rotate(-1deg);
-  background-color: #5B66D6 !important;
-  border-color: #1E2A44 !important;
+  transform: translateY(-4px);
+  background-color: #141414 !important;
+  color: #faf5ec !important;
+  box-shadow: 6px 6px 0px rgba(20, 20, 20, 0.35);
+}
 
-  box-shadow:
-    8px 8px 0px #1B2233,
-    12px 12px 0px rgba(0,0,0,0.4);
+.cta-hover:hover * {
+  color: #faf5ec !important;
+}
 
-  color: white !important;
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.4deg); }
+  75% { transform: rotate(1.4deg); }
+}
+
+.tree-shake {
+  animation: wiggle 0.45s ease-in-out infinite;
+  transform-origin: bottom center;
 }
